@@ -1,0 +1,38 @@
+# Files that must never enter the image
+.git
+.github
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Local Python environment and caches
+.venv
+venv
+__pycache__
+*.py[cod]
+*.egg-info
+build
+dist
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.coverage
+htmlcov
+
+# Data, output and notebooks are mounted at runtime, not baked in
+data/
+output/
+logs/
+notebooks/
+.ipynb_checkpoints/
+docs/
+tests/
+
+# OS/editor noise
+.DS_Store
+.idea/
+.vscode/
+*.log

@@ -1,0 +1,78 @@
+# ---------------------------------------------------------------------------
+# Python / uv virtual environment
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+junit.xml
+
+# ---------------------------------------------------------------------------
+# Secrets and local configuration
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+
+# ---------------------------------------------------------------------------
+# Project data (large, licensed or generated - never commit)
+# ---------------------------------------------------------------------------
+data/raw/
+data/interim/
+data/processed/
+data/*.sqlite
+data/*.sqlite3
+data/*.duckdb
+data/*.parquet
+output/
+*.xlsx
+*.csv
+!docs/examples/*.csv
+
+# ---------------------------------------------------------------------------
+# Scraping / browser artefacts
+# ---------------------------------------------------------------------------
+.playwright/
+playwright-report/
+test-results/
+*.har
+screenshots/
+
+# ---------------------------------------------------------------------------
+# Notebooks
+# ---------------------------------------------------------------------------
+.ipynb_checkpoints/
+*.ipynb~
+
+# ---------------------------------------------------------------------------
+# Logs and OS/editor files
+# ---------------------------------------------------------------------------
+*.log
+logs/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
