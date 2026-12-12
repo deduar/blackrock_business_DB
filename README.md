@@ -2,7 +2,7 @@
 
 A traceable, de-duplicated and searchable database of businesses trading in Blackrock, Co. Dublin - built from multiple cross-checked sources and repeatable for other Irish towns.
 
-**Status:** Discovery/Define complete - Phase 1 (source access & 20-business sample) is next
+**Status:** Phase 1 in progress - boundary, OSM sample and source access done; multi-source sample and review template pending
 
 ## Confirmed scope
 
@@ -15,10 +15,12 @@ A traceable, de-duplicated and searchable database of businesses trading in Blac
 ## Documents
 
 - [Discovery & Definition](docs/01-discovery-and-definition.md) - scope, definitions, sources, data model, architecture, delivery plan, confirmed decisions and cycle-1 review.
+- [Phase 1 - Source access, boundary and sample](docs/02-phase1-source-access.md) - what was tested, what was blocked, licence decisions and the OSM sample.
+- [Phase 1 examples](docs/examples/README.md) - the committed sample files and OSM attribution.
 
 ## Next step
 
-Run Phase 1: validate the boundary, test source access, build a 20-business sample with provenance, and finalise the data dictionary.
+Finish Phase 1: build the Excel review template, cross-check a few sample businesses against a second source, count businesses inside the full boundary with a bulk OSM extract, and confirm the A94 Eircode prefix.
 
 ## Development
 

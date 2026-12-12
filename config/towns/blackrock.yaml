@@ -1,0 +1,51 @@
+# Blackrock town configuration - Phase 1
+town:
+  id: blackrock
+  name: Blackrock
+  county: Dublin
+  country: IE
+  centre:
+    lat: 53.3018639
+    lon: -6.1788342
+  centre_source: "OSM node 52255686 via Nominatim (retrieved 2026-12-12)"
+  boundary:
+    method: polygon
+    path: config/boundaries/blackrock.geojson
+    source: "CSO Electoral Divisions 2022 - 10 Blackrock EDs (CC BY 4.0)"
+  eircode_prefixes: ["A94"]
+  core_radius_m: 1500
+
+sources:
+  osm:
+    enabled: true
+    access: overpass
+    licence: ODbL-1.0
+  google_places:
+    enabled: false
+    access: api
+    reason: "No API key; storage/caching terms still under review"
+  fsai:
+    enabled: true
+    access: public_register
+    licence: verify
+  cro:
+    enabled: true
+    access: public_search
+    licence: verify
+  psi:
+    enabled: true
+    access: public_register
+    licence: verify
+  first_party:
+    enabled: true
+    access: crawl
+    licence: "robots.txt + copyright"
+
+matching:
+  auto_threshold: 0.90
+  review_threshold: 0.70
+  max_distance_m: 150
+
+output:
+  formats: [xlsx, csv, sqlite]
+  dir: output

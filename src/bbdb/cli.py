@@ -3,11 +3,15 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from collections.abc import Sequence
+from pathlib import Path
 
 from bbdb import __version__
+from bbdb.towns import TownConfigError, describe_town, validate_town
 
 PLACEHOLDER = "not implemented yet - Phase 1"
+TOWNS_DIR = Path("config/towns")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -51,6 +55,29 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _run_towns(args: argparse.Namespace) -> int:
+    if args.action == "list":
+        configs = sorted(TOWNS_DIR.glob("*.yaml"))
+        if not configs:
+            print(f"no town configs found in {TOWNS_DIR}", file=sys.stderr)
+            return 1
+        for path in configs:
+            print(path.stem)
+        return 0
+
+    if not args.town:
+        print("towns validate: TOWN is required", file=sys.stderr)
+        return 2
+    path = TOWNS_DIR / f"{args.town}.yaml"
+    try:
+        validation = validate_town(path)
+    except TownConfigError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    print(describe_town(validation))
+    return 0 if validation.ok else 1
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the CLI and return a process exit code."""
     parser = build_parser()
@@ -58,6 +85,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not args.command:
         parser.print_help()
         return 0
+    if args.command == "towns":
+        return _run_towns(args)
     print(f"{args.command}: {PLACEHOLDER}")
     return 0
 
